@@ -1,0 +1,24 @@
+Commands
+
+#   For setting up the S3 connector 
+curl -X PUT http://localhost:8083/connectors/minio-sink/config -H "Content-Type: application/json" -d '{                                      
+    "connector.class": "io.confluent.connect.s3.S3SinkConnector",
+    "tasks.max": "1",
+    "topics": "stream-data",
+    "s3.bucket.name": "streaming-bucket",
+    "s3.region": "us-east-1",
+    "store.url": "http://minio:9000",
+    "flush.size": "3",
+    "storage.class": "io.confluent.connect.s3.storage.S3Storage",
+    "format.class": "io.confluent.connect.s3.format.json.JsonFormat",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "aws.access.key.id": "admin",
+    "aws.secret.access.key": "password123"
+}'
+
+# Checking the status of the connector
+    curl http://localhost:8083/connectors/minio-sink/status 
+
+    ## Should be getting an output like this 
+        {"name":"minio-sink","connector":{"state":"RUNNING","worker_id":"connect:8083","version":"12.0.0"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"connect:8083","version":"12.0.0"}],"type":"sink"}% 
